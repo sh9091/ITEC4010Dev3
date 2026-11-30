@@ -1,0 +1,95 @@
+/* General website appearance */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background-color: #f5f5f5;
+    color: #333333;
+}
+
+/* York-inspired website header */
+header {
+    background-color: #a6192e;
+    color: white;
+    padding: 20px 30px;
+}
+
+/* Remove unnecessary heading spacing */
+header h1 {
+    margin: 0;
+}
+
+/* Main page content */
+main {
+    max-width: 1100px;
+    margin: auto;
+    padding: 20px;
+}
+
+/* Display each section inside a white container */
+section {
+    background-color: white;
+    padding: 20px;
+    margin-bottom: 20px;
+    border: 1px solid #dddddd;
+    border-radius: 5px;
+}
+
+/* Section headings */
+h2 {
+    margin-top: 0;
+}
+
+/* Search inputs and customer dropdown */
+input,
+select {
+    padding: 8px;
+    font-size: 14px;
+    border: 1px solid #cccccc;
+    border-radius: 4px;
+}
+
+/* Website buttons */
+button {
+    background-color: #a6192e;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    padding: 8px 15px;
+    cursor: pointer;
+}
+
+/* Darken buttons when hovered over */
+button:hover {
+    background-color: #811323;
+}
+
+/* Ensure hidden buttons are not displayed */
+[hidden] {
+    display: none;
+}
+
+/* Table appearance */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+/* Table headings and cells */
+th,
+td {
+    border: 1px solid #dddddd;
+    padding: 10px;
+    text-align: left;
+}
+
+/* Highlight table headings */
+th {
+    background-color: #eeeeee;
+}
+
+/* Account restriction warning */
+#accountWarning {
+    color: #a6192e;
+    font-weight: bold;
+}

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <!-- Website title -->
+    <title>Technology Resource Rental System</title>
+
+    <!-- Connect the CSS stylesheet -->
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+    <!-- Website heading -->
+    <header>
+        <h1>York University</h1>
+        <p>Technology Resource Rental System</p>
+    </header>
+
+    <main>
+
+        <!-- DEMO CUSTOMER SECTION -->
+
+        <section>
+
+            <h2>Customer Information</h2>
+
+            <!-- Select a predefined customer for the demonstration -->
+            <label for="customerSelect">Demo Customer:</label>
+
+            <select id="customerSelect">
+                <option value="1">Alex Smith</option>
+                <option value="2">Sarah Brown</option>
+                <option value="3">James Wilson</option>
+                <option value="4">Emily Jones</option>
+            </select>
+
+            <!-- Display customer information -->
+            <p id="customerName"></p>
+            <p id="customerType"></p>
+            <p id="outstandingFees"></p>
+            <p id="accountWarning"></p>
+
+        </section>
+
+
+        <!-- RESOURCE CATALOGUE SECTION -->
+
+        <section>
+
+            <h2>Resource Catalogue</h2>
+
+            <!-- Search for technology resources -->
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search equipment"
+            >
+
+            <button id="searchButton">Search</button>
+
+            <button id="clearButton">Clear</button>
+
+            <!-- Table used to display matching resources -->
+            <table>
+                <thead>
+                    <tr>
+                        <th>Resource Name</th>
+                        <th>Type</th>
+                        <th>Availability</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <!-- Resources will be inserted by JavaScript -->
+                <tbody id="resourceTable"></tbody>
+            </table>
+
+        </section>
+
+
+        <!-- RESOURCE DETAILS SECTION -->
+
+        <section>
+
+            <h2>Resource Details</h2>
+
+            <!-- Display details of the selected resource -->
+            <p id="resourceDetails">
+                Select a resource from the catalogue.
+            </p>
+
+            <!-- Request the selected resource -->
+            <button id="reserveButton" hidden>
+                Request Resource
+            </button>
+
+        </section>
+
+
+        <!-- RESERVATIONS SECTION -->
+
+        <section>
+
+            <h2>My Reservations</h2>
+
+            <!-- Display the selected customer's reservations -->
+            <table>
+                <thead>
+                    <tr>
+                        <th>Resource</th>
+                        <th>Pickup Deadline</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="reservationTable"></tbody>
+            </table>
+
+        </section>
+
+
+        <!-- WAITLIST SECTION -->
+
+        <section>
+
+            <h2>My Waitlists</h2>
+
+            <!-- Display the selected customer's waitlist entries -->
+            <table>
+                <thead>
+                    <tr>
+                        <th>Resource</th>
+                        <th>Position</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="waitlistTable"></tbody>
+            </table>
+
+        </section>
+
+    </main>
+
+    <!-- Connect the JavaScript boundary classes -->
+    <script src="/js/ResourceCataloguePage.js"></script>
+    <script src="/js/ResourceDetailsPage.js"></script>
+    <script src="/js/ReservationPage.js"></script>
+
+</body>
+
+</html>
