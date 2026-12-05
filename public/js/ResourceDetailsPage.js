@@ -29,18 +29,42 @@ class ResourceDetailsPage {
             // Retrieve the reservation button
             const button = document.getElementById("reserveButton");
 
+            // Check whether this customer already has an active reservation
+            const hasActiveReservation = currentReservations.some(
+                reservation =>
+                    reservation.resourceID === resourceID &&
+                    reservation.reservationStatus === "ACTIVE"
+            );
+
+            // Check whether this customer is already on the waitlist
+            const isAlreadyWaiting = currentWaitlists.some(
+                entry =>
+                    entry.resourceID === resourceID &&
+                    entry.waitlistStatus === "WAITING"
+            );
+
+            // Reset the button
+            button.hidden = false;
+            button.disabled = false;
+
             // Hide the button for damaged or lost resources
             if (resource.availability === "DAMAGED" ||
                 resource.availability === "LOST") {
 
                 button.hidden = true;
 
+            } else if (hasActiveReservation) {
+
+                button.textContent = "Already Reserved";
+                button.disabled = true;
+
+            } else if (isAlreadyWaiting) {
+
+                button.textContent = "Already on Waitlist";
+                button.disabled = true;
+
             } else {
 
-                // Display the button for usable resources
-                button.hidden = false;
-
-                // Change the button text based on availability
                 button.textContent =
                     resource.availability === "AVAILABLE"
                         ? "Reserve Resource"
@@ -93,7 +117,13 @@ class ResourceDetailsPage {
                 // Convert the pickup deadline into readable local time
                 const deadline = new Date(
                     result.pickupDeadline
-                ).toLocaleString();
+                ).toLocaleString("en-CA", {
+                    month: "short",
+                    day: "numeric",
+                    year: "numeric",
+                    hour: "numeric",
+                    minute: "2-digit"
+                });
 
                 // Display the reservation confirmation
                 alert(
