@@ -1,3 +1,6 @@
+let currentReservations = [];
+let currentWaitlists = [];
+
 // Boundary class responsible for displaying reservations
 // and waitlist information
 class ReservationPage {
@@ -10,6 +13,8 @@ class ReservationPage {
         const reservations = await apiRequest(
             `/api/reservations?customerID=${currentCustomerID}`
         );
+
+        currentReservations = reservations;
 
         // Retrieve the reservation table
         const table =
@@ -27,7 +32,7 @@ class ReservationPage {
 
             return;
         }
-
+ 
         // Display each reservation in a separate row
         reservations.forEach(reservation => {
 
@@ -40,7 +45,13 @@ class ReservationPage {
             // Convert and display the pickup deadline
             addTableCell(
                 row,
-                new Date(reservation.pickupDeadline).toLocaleString()
+                new Date(reservation.pickupDeadline).toLocaleString("en-CA", {
+                    month: "short",
+                    day: "numeric",
+                    year: "numeric",
+                    hour: "numeric",
+                    minute: "2-digit"
+                })
             );
 
             // Display the reservation status
@@ -114,6 +125,12 @@ class ReservationPage {
             `/api/waitlists?customerID=${currentCustomerID}`
         );
 
+        currentWaitlists = entries;
+
+        const activeEntries = entries.filter(
+            entry => entry.waitlistStatus === "WAITING"
+        );
+
         // Retrieve the waitlist table
         const table = document.getElementById("waitlistTable");
 
@@ -121,7 +138,7 @@ class ReservationPage {
         table.replaceChildren();
 
         // Display a message if the customer has no entries
-        if (entries.length === 0) {
+        if (activeEntries.length === 0) {
 
             const row = table.insertRow();
             const cell = addTableCell(row, "No waitlist entries.");
@@ -131,7 +148,7 @@ class ReservationPage {
         }
 
         // Display each waitlist entry
-        entries.forEach(entry => {
+        activeEntries.forEach(entry => {
 
             // Create a new table row
             const row = table.insertRow();
