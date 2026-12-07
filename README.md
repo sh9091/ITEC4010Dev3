@@ -60,15 +60,15 @@ Implemented
 
  Simulated / Future Improvements
 
-- York University login/authentication
-- Email or SMS notifications
-- University payment integration
-- Full staff pickup and return process
-- Live library operating hours and holiday schedules
+- York University login is simulated.
+- Notifications are simulated rather than sent by email or SMS.
+- Payment integration is not connected to a live university payment system.
+- The prototype uses a 3-minute pickup deadline for demonstration purposes instead of the full        12-business-hour requirement.
+- Future versions could include York SSO, live notifications, payment integration, and full staff pickup/  return workflows.
 
  Authors
 
-Adanna Bielu  
-Salma Hassan
+Adanna Bielu  220774964
+Salma Hassan  218945493
 
 ITEC 4010 — Systems Analysis & Design II
