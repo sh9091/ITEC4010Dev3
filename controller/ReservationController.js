@@ -385,76 +385,13 @@ class ReservationController {
     }
 
 
-    // Calculates a pickup deadline of 12 business hours
-    // Prototype assumption:
-    // Library operates Monday-Friday, 9 AM-5 PM Toronto time
-    // Weekends are excluded; holidays are not currently handled
-    static calculatePickupDeadline(reservationDate) {
-
-        // Create a copy so the original reservation date is not modified
-        const deadline = new Date(reservationDate);
-
-        // Number of business minutes required for pickup
-        let remainingMinutes = 12 * 60;
-
-        // Continue until 12 business hours have been counted
-        while (remainingMinutes > 0) {
-
-            // Retrieve the current day of the week
-            // Sunday = 0 and Saturday = 6
-            const day = deadline.getDay();
-
-            // Skip Saturday and Sunday
-            if (day === 0 || day === 6) {
-
-                // Move to the next day at opening time
-                deadline.setDate(deadline.getDate() + 1);
-                deadline.setHours(9, 0, 0, 0);
-
-                continue;
-            }
-
-            // Check whether the current time is before opening
-            if (deadline.getHours() < 9) {
-
-                // Move the time to 9 AM
-                deadline.setHours(9, 0, 0, 0);
-            }
-
-            // Check whether the library has closed
-            if (deadline.getHours() >= 17) {
-
-                // Move to the next day at opening time
-                deadline.setDate(deadline.getDate() + 1);
-                deadline.setHours(9, 0, 0, 0);
-
-                continue;
-            }
-
-            // Create a Date object representing today's closing time
-            const closingTime = new Date(deadline);
-            closingTime.setHours(17, 0, 0, 0);
-
-            // Calculate the remaining business minutes for today
-            const availableMinutes =
-                (closingTime - deadline) / 60000;
-
-            // Determine how many minutes can be counted today
-            const minutesToAdd =
-                Math.min(remainingMinutes, availableMinutes);
-
-            // Advance the pickup deadline
-            deadline.setTime(
-                deadline.getTime() + minutesToAdd * 60000
-            );
-
-            // Subtract the counted minutes
-            remainingMinutes -= minutesToAdd;
-        }
-
-        // Return the calculated pickup deadline
-        return deadline;
-    }
+   
+   // Temporary 3-minute pickup deadline for prototype demonstration
+   static calculatePickupDeadline(reservationDate) {
+     return new Date(
+        reservationDate.getTime() + 3 * 60 * 1000
+    );
+}
 
 
     // Simulates a reservation confirmation
